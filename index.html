@@ -1,72 +1,70 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For My Sayang ❤️</title>
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Sayangku ❤️</title>
+    <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-<div class="card">
+    <div class="hearts" id="hearts"></div>
 
-  <div id="intro">
-    <div class="envelope" onclick="openLetter()">💌</div>
-    <h1>Haii Sayangkuu 🥺</h1>
-    <p>
-      Ada sesuatu yang mau aku sampaikan
-      buat seseorang yang paling aku sayang.
-      <br><br>
-      Klik amplopnya yaaa ❤️
-    </p>
-    <button onclick="openLetter()">Buka suratnya 💗</button>
-  </div>
+    <main class="container">
+        <div class="card">
+            <div class="emoji">💗</div>
 
-  <div id="letter">
-    <div style="font-size:55px">💗</div>
-    <h1>Untuk Cintakuuu</h1>
+            <h1>Untuk Sayangku</h1>
+            <p class="subtitle">Ada sesuatu yang ingin aku sampaikan...</p>
 
-    <p id="message"></p>
+            <div class="envelope" id="envelope">
+                💌
+            </div>
 
-    <button id="forgive" onclick="forgiveMe()">
-      Aku maafin kamu ❤️
-    </button>
+            <button id="openBtn">BUKA SURAT ❤️</button>
 
-    <div id="surprise">
-      <h2>YEAYYYYY! 🥹❤️</h2>
-      <p>
-        MAKASIH SAYANGKUUUU!
-        <br><br>
-        Aku sayang banget sama kamu.
-        Aku nggak mau cuma bilang maaf,
-        tapi aku juga mau buktiin kalau
-        aku bisa berubah jadi lebih baik.
-        <br><br>
-        Kita sama-sama belajar yaa,
-        jangan saling menyerah.
-        Kalau ada masalah, kita bicarakan.
-        Kalau ada yang salah, kita perbaiki.
-        <br><br>
-        Kamu tetap jadi rumah yang ingin
-        aku pulangi. 🏡❤️
-        <br><br>
-        I LOVE YOU SO MUCHHH!
-        <br>
-        MUACHHHH 😘💋
-      </p>
-    </div>
-  </div>
+            <div id="letter" class="letter hidden">
+                <h2>Maafin aku yaa sayangkuu 🥺❤️</h2>
 
-  <div class="small">
-    Made with love, khusus buat kamu ❤️
-  </div>
+                <p>
+                    Aku minta maaf atas semua kesalahan aku.
+                    Maaf kalau selama ini ada sikap dan perkataan
+                    aku yang bikin kamu sedih, kecewa, atau terluka.
+                </p>
 
-</div>
+                <p>
+                    Aku sadar aku masih banyak kurangnya.
+                    Aku nggak mau cuma berjanji, tapi aku mau
+                    belajar memperbaiki diri dan menjadi lebih baik.
+                </p>
 
-<script src="script.js"></script>
-<audio id="bgMusic" loop preload="auto">
-    <source src="musik.mpeg" type="audio/mpeg">
-</audio>
+                <p>
+                    Aku ingin kita tetap saling memahami,
+                    saling terbuka, dan saling menjaga.
+                    Kalau ada masalah, mari kita bicarakan baik-baik.
+                </p>
+
+                <p>
+                    Jangan capek sama aku yaa.
+                    Aku sayang kamu, Diva. ❤️
+                </p>
+
+                <h3>I LOVE YOU SAYANGKU 💗</h3>
+
+                <button id="surpriseBtn">Klik kejutan ❤️</button>
+                <p id="surprise" class="hidden">
+                    Kamu tetap jadi rumah yang ingin aku pulangi. 🥺💕
+                </p>
+            </div>
+
+            <audio id="bgMusic" loop preload="auto">
+                <source src="musik.mpeg" type="audio/mpeg">
+            </audio>
+
+            <p id="musicStatus" class="music-status"></p>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
 </body>
 </html>

@@ -1,77 +1,57 @@
-const text = `Aku minta maaff yaa sayangkuu cintakuuuu 🥺❤️
+const openBtn = document.getElementById("openBtn");
+const envelope = document.getElementById("envelope");
+const letter = document.getElementById("letter");
+const music = document.getElementById("bgMusic");
+const musicStatus = document.getElementById("musicStatus");
 
-Maaf yaa kalau aku masih sering bikin kamu kesel, kecewa, sedih, atau bahkan bikin kamu kepikiran.
+const surpriseBtn = document.getElementById("surpriseBtn");
+const surprise = document.getElementById("surprise");
 
-Aku sadar aku masih banyak kurangnya. Kadang aku belum bisa memahami perasaan kamu dengan baik. Kadang sikap aku juga masih bikin kamu kecewa.
+openBtn.addEventListener("click", function () {
 
-Tapi percayalah, aku nggak pernah punya niatan buat nyakitin kamu.
+    // Putar musik ketika tombol ditekan
+    music.currentTime = 0;
 
-Aku nggak mau cuma jadi seseorang yang selalu minta dimengerti, tapi aku juga mau belajar memahami kamu.
+    music.play()
+        .then(() => {
+            musicStatus.textContent = "🎵 Musik sedang diputar ❤️";
+        })
+        .catch((error) => {
+            musicStatus.textContent =
+                "Musik gagal diputar. Periksa file musik.mpeg";
+            console.error(error);
+        });
 
-Aku mau belajar lebih sabar, lebih peka, lebih dewasa, dan lebih baik dalam memperlakukan kamu.
+    // Buka surat
+    envelope.classList.add("hidden");
+    openBtn.classList.add("hidden");
+    letter.classList.remove("hidden");
 
-Kalau ada yang nggak kamu suka dari aku, bilang yaa sayang. Jangan dipendam sendirian.
+    createHearts();
+});
 
-Aku pengen kita sama-sama memperbaiki semuanya, bukan saling menjauh ketika ada masalah.
+surpriseBtn.addEventListener("click", function () {
+    surprise.classList.remove("hidden");
+    surpriseBtn.textContent = "I LOVE YOU ❤️";
+});
 
-Terima kasih sudah bertahan, sudah hadir, dan sudah menjadi bagian dari cerita hidup aku.
+function createHearts() {
+    const heartsContainer = document.getElementById("hearts");
 
-Aku mungkin nggak sempurna, tapi perasaan aku ke kamu sungguh-sungguh.
+    for (let i = 0; i < 20; i++) {
+        const heart = document.createElement("div");
 
-Jangan capek sama aku yaaa cintakuuu.
+        heart.className = "heart";
+        heart.textContent = "❤️";
 
-I LOVE YOUUU SAYANGKUUU! ❤️🥺`;
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (3 + Math.random() * 4) + "s";
+        heart.style.fontSize = (15 + Math.random() * 20) + "px";
 
-let index = 0;
-let opened = false;
+        heartsContainer.appendChild(heart);
 
-function openLetter() {
-  if(opened) return;
-  opened = true;
-
-  document.getElementById("intro").style.display = "none";
-  document.getElementById("letter").style.display = "block";
-
-  typeText();
-}
-
-function typeText() {
-  if(index < text.length) {
-    document.getElementById("message").textContent += text[index];
-    index++;
-    setTimeout(typeText, 35);
-  }
-}
-
-function forgiveMe() {
-  document.getElementById("surprise").style.display = "block";
-  document.getElementById("forgive").style.display = "none";
-
-  for(let i=0; i<60; i++) {
-    setTimeout(createHeart, i*50);
-  }
-}
-
-function createHeart() {
-  const heart = document.createElement("div");
-  heart.className = "heart";
-  heart.innerHTML = ["❤️","💗","💕","💖","🌸"][Math.floor(Math.random()*5)];
-  heart.style.left = Math.random()*100 + "vw";
-  heart.style.fontSize = (15+Math.random()*20)+"px";
-  heart.style.animationDuration = (3+Math.random()*4)+"s";
-
-  document.body.appendChild(heart);
-
-  setTimeout(()=>heart.remove(),7000);
-}
-
-setInterval(createHeart,600);
-function openEnvelope() {
-    const music = document.getElementById("bgMusic");
-
-    music.play().catch(error => {
-        console.log("Musik gagal diputar:", error);
-    });
-
-    // Kode animasi membuka amplop tetap di sini
+        setTimeout(() => {
+            heart.remove();
+        }, 7000);
+    }
 }
