@@ -1,0 +1,125 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg,#ffc1d6,#ffe4ed,#fff5f8);
+  font-family: 'Segoe UI', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+  padding: 20px;
+}
+
+.card {
+  width: 100%;
+  max-width: 420px;
+  background: rgba(255,255,255,.85);
+  border-radius: 25px;
+  padding: 30px 22px;
+  text-align: center;
+  box-shadow: 0 10px 35px #e8799c55;
+  position: relative;
+  z-index: 2;
+}
+
+h1 {
+  color: #f04f83;
+  font-size: 25px;
+  margin-bottom: 15px;
+}
+
+p {
+  color: #79505f;
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+.envelope {
+  font-size: 85px;
+  cursor: pointer;
+  animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+  50% { transform: translateY(-10px); }
+}
+
+button {
+  border: none;
+  background: #ff6094;
+  color: white;
+  border-radius: 30px;
+  padding: 13px 24px;
+  margin-top: 20px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 5px 15px #ff609455;
+}
+
+button:active {
+  transform: scale(.95);
+}
+
+#letter {
+  display: none;
+  animation: fade .8s ease;
+}
+
+#intro {
+  display: block;
+}
+
+#message {
+  white-space: pre-line;
+  text-align: left;
+  min-height: 230px;
+}
+
+#surprise {
+  display: none;
+  margin-top: 20px;
+  animation: fade 1s ease;
+}
+
+#surprise h2 {
+  color: #f04f83;
+  margin-bottom: 12px;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.heart {
+  position: fixed;
+  top: -30px;
+  pointer-events: none;
+  animation: fall linear forwards;
+  z-index: 1;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.small {
+  font-size: 12px;
+  color: #bd8095;
+  margin-top: 25px;
+}
