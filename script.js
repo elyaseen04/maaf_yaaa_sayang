@@ -1,57 +1,78 @@
-const openBtn = document.getElementById("openBtn");
-const envelope = document.getElementById("envelope");
-const letter = document.getElementById("letter");
-const music = document.getElementById("bgMusic");
-const musicStatus = document.getElementById("musicStatus");
+const text = `Aku minta maaff yaa sayangkuu cintakuuuu 🥺❤️
 
-const surpriseBtn = document.getElementById("surpriseBtn");
-const surprise = document.getElementById("surprise");
+Maaf yaa kalau aku masih sering bikin kamu kesel, kecewa, sedih, atau bahkan bikin kamu kepikiran.
 
-openBtn.addEventListener("click", function () {
+Aku sadar aku masih banyak kurangnya. Kadang aku belum bisa memahami perasaan kamu dengan baik. Kadang sikap aku juga masih bikin kamu kecewa.
 
-    // Putar musik ketika tombol ditekan
+Tapi percayalah, aku nggak pernah punya niatan buat nyakitin kamu.
+
+Aku nggak mau cuma jadi seseorang yang selalu minta dimengerti, tapi aku juga mau belajar memahami kamu.
+
+Aku mau belajar lebih sabar, lebih peka, lebih dewasa, dan lebih baik dalam memperlakukan kamu.
+
+Kalau ada yang nggak kamu suka dari aku, bilang yaa sayang. Jangan dipendam sendirian.
+
+Aku pengen kita sama-sama memperbaiki semuanya, bukan saling menjauh ketika ada masalah.
+
+Terima kasih sudah bertahan, sudah hadir, dan sudah menjadi bagian dari cerita hidup aku.
+
+Aku mungkin nggak sempurna, tapi perasaan aku ke kamu sungguh-sungguh.
+
+Jangan capek sama aku yaaa cintakuuu.
+
+I LOVE YOUUU SAYANGKUUU! ❤️🥺`;
+
+let index = 0;
+let opened = false;
+
+function openLetter() {
+  if (opened) return;
+  opened = true;
+
+  // Musik langsung diputar saat amplop atau tombol diklik
+  const music = document.getElementById("bgMusic");
+
+  if (music) {
     music.currentTime = 0;
+    music.play().catch(error => {
+      console.error("Musik gagal diputar:", error);
+    });
+  }
 
-    music.play()
-        .then(() => {
-            musicStatus.textContent = "🎵 Musik sedang diputar ❤️";
-        })
-        .catch((error) => {
-            musicStatus.textContent =
-                "Musik gagal diputar. Periksa file musik.mpeg";
-            console.error(error);
-        });
+  document.getElementById("intro").style.display = "none";
+  document.getElementById("letter").style.display = "block";
 
-    // Buka surat
-    envelope.classList.add("hidden");
-    openBtn.classList.add("hidden");
-    letter.classList.remove("hidden");
-
-    createHearts();
-});
-
-surpriseBtn.addEventListener("click", function () {
-    surprise.classList.remove("hidden");
-    surpriseBtn.textContent = "I LOVE YOU ❤️";
-});
-
-function createHearts() {
-    const heartsContainer = document.getElementById("hearts");
-
-    for (let i = 0; i < 20; i++) {
-        const heart = document.createElement("div");
-
-        heart.className = "heart";
-        heart.textContent = "❤️";
-
-        heart.style.left = Math.random() * 100 + "vw";
-        heart.style.animationDuration = (3 + Math.random() * 4) + "s";
-        heart.style.fontSize = (15 + Math.random() * 20) + "px";
-
-        heartsContainer.appendChild(heart);
-
-        setTimeout(() => {
-            heart.remove();
-        }, 7000);
-    }
+  typeText();
 }
+
+function typeText() {
+  if (index < text.length) {
+    document.getElementById("message").textContent += text[index];
+    index++;
+    setTimeout(typeText, 35);
+  }
+}
+
+function forgiveMe() {
+  document.getElementById("surprise").style.display = "block";
+  document.getElementById("forgive").style.display = "none";
+
+  for (let i = 0; i < 60; i++) {
+    setTimeout(createHeart, i * 50);
+  }
+}
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = ["❤️", "💗", "💕", "💖", "🌸"][Math.floor(Math.random() * 5)];
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (15 + Math.random() * 20) + "px";
+  heart.style.animationDuration = (3 + Math.random() * 4) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 7000);
+}
+
+setInterval(createHeart, 600);
