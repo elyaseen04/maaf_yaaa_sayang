@@ -66,3 +66,12 @@ function createHeart() {
 }
 
 setInterval(createHeart,600);
+function openEnvelope() {
+    const music = document.getElementById("bgMusic");
+
+    music.play().catch(error => {
+        console.log("Musik gagal diputar:", error);
+    });
+
+    // Kode animasi membuka amplop tetap di sini
+}
